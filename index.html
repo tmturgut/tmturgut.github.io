@@ -136,6 +136,8 @@ a:hover{color:var(--teal)}
   color:var(--blue);margin:0 0 12px}
 .head{font-family:var(--serif);font-weight:400;color:var(--navy);
   font-size:clamp(25px,3.3vw,36px);line-height:1.17;margin:0 0 22px;letter-spacing:-.016em}
+.sub-head{font-family:var(--serif);font-weight:400;color:var(--navy);
+  font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:34px 0 18px;letter-spacing:-.012em}
 .statement{font-family:var(--serif);font-weight:400;color:var(--navy);
   font-size:clamp(25px,3.5vw,39px);line-height:1.22;margin:0 0 24px;letter-spacing:-.018em}
 .statement em{font-style:italic;color:var(--teal)}
@@ -370,23 +372,32 @@ p{margin:0 0 15px}
   <section class="band" id="profile">
     <div class="inner rv">
       <p class="label">Profile</p>
-      <p class="statement">I work on the frequency analysis of <em>hydrometeorological extremes</em> — on how to attach a probability to an event that has more than one dimension.</p>
-      <p class="body-2">Civil engineer and M.Sc. candidate in Water Resources Management at Middle East Technical University. I build hydrologic and hydraulic models for flood management and basin-scale master planning at Akar-Su Engineering and Consultancy, and I carry the same question into research.</p>
+      <p class="statement">I build the hydrology and hydraulics behind flood management plans and basin master plans. In research, I work on how to attach a probability to an event that has <em>more than one dimension</em>.</p>
+      <p class="body-2">Civil engineer and M.Sc. candidate in Water Resources Management at Middle East Technical University. At Akar-Su Engineering and Consultancy I have worked on twelve projects for Türkiye's national water directorates and for municipal clients — flood management planning, basin master planning, water allocation modelling, baseflow analysis, and the hydraulics of river crossings and dams — carrying most of them from the first hydrological study through to the final report.</p>
+      <p class="pill-label">In practice</p>
+      <ul class="pills">
+        <li>Flood risk assessment</li>
+        <li>Flood management planning</li>
+        <li>Hydrologic and hydraulic modelling</li>
+        <li>Design discharge estimation</li>
+        <li>Floodplain delineation</li>
+        <li>Return period estimation</li>
+        <li>GIS and workflow automation</li>
+      </ul>
+
+      <p class="pill-label">In research</p>
       <ul class="pills">
         <li>Bivariate frequency analysis</li>
         <li>Copulas and joint probability</li>
-        <li>Return period estimation</li>
-        <li>Regional frequency analysis</li>
-        <li>Heat waves and compound extremes</li>
         <li>Extreme value distributions</li>
-        <li>Flood risk management</li>
-        <li>Hydrologic and hydraulic modelling</li>
-        <li>Spatial interpolation and GIS</li>
+        <li>Heat waves</li>
+        <li>Spatio-temporal data mining</li>
+        <li>Spatial interpolation</li>
       </ul>
       <div class="stats">
         <div class="stat"><div class="n" data-count="12">12</div><div class="l">projects since 2024</div></div>
-        <div class="stat"><div class="n" data-count="3">3</div><div class="l">client institutions</div></div>
-        <div class="stat"><div class="n" data-count="1000" data-suffix=" km²">1,000 km²</div><div class="l">largest floodplain modelled</div></div>
+        <div class="stat"><div class="n" data-count="6">6</div><div class="l">client institutions</div></div>
+        <div class="stat"><div class="n" data-count="3">3</div><div class="l">co-authored studies</div></div>
         <div class="stat"><div class="n" data-count="2">2</div><div class="l">EU volunteering programmes</div></div>
       </div>
     </div>
@@ -396,7 +407,17 @@ p{margin:0 0 15px}
   <section class="band band-alt" id="research">
     <div class="inner rv">
       <p class="label">Research</p>
-      <h2 class="head">A heat wave is not one number</h2>
+      <h2 class="head">What should we design for?</h2>
+      <p class="body-2">Two interests, and one question underneath both of them. A design value is a bet on how rare something is. I work on that bet from two sides — floods, where I make it for a living, and heat waves, where I am trying to make it better.</p>
+
+      <div class="feature">
+        <div class="k">Interest &middot; grounded in project practice</div>
+        <div class="t">Flood risk assessment and management at basin scale</div>
+        <p>A flood management plan has to turn a hydrological record into a design discharge, then into a mapped floodplain, and finally into a decision about where risk is acceptable and what it costs to reduce it. I carry that chain end to end, and the step I keep returning to is how much of the uncertainty in the first number survives into the last one.</p>
+        <p class="who">Grounded in flood management planning for SYGM and basin master planning for DSİ — project practice rather than publication.</p>
+      </div>
+
+      <h3 class="sub-head">A heat wave is not one number</h3>
 
       <div class="figwrap">
         <canvas id="surf" class="surf" role="img"
@@ -429,7 +450,7 @@ p{margin:0 0 15px}
         <ul>
           <li>Run the hydrology of the <b>Burdur–Akarçay Basins Flood Management Plan</b> update for SYGM end to end — data classification, field inspection, hydrological modelling, hydraulic modelling and technical reporting.</li>
           <li>Model the <b>Meriç, Ergene and Marmara basins</b> for the DSİ Master Plan with SWAT+, QSWAT+, MODSIM and HEC-HMS, working in both the planning (operations) and hydrologic modelling departments.</li>
-          <li>Carry the hydrology and hydraulics of seven highway, bridge and settlement projects for KGM, DSİ and municipalities — among them the <b>Çorum–Merzifon–Mecitözü</b> and <b>Demirci–Selendi</b> highways, the <b>Zara Stream</b> crossings and the <b>Niksar–Almus</b> bridge — covering floodplains of up to 1,000&nbsp;km².</li>
+          <li>Carry the hydrology and hydraulics of seven highway, bridge and settlement projects for KGM, DSİ and municipalities — among them the <b>Çorum–Merzifon–Mecitözü</b> and <b>Demirci–Selendi</b> highways, the <b>Zara Stream</b> crossings and the <b>Niksar–Almus</b> bridge — from the hydrological study through to bridge and culvert sizing.</li>
           <li>Provide the modelling support for the <b>Sakarya and Susurluk</b> sectoral water allocation plans (WEAP) and for baseflow separation in the <b>Aras Basin</b> hydrogeological survey, including the automation of both workflows.</li>
           <li>Build automated GIS, Python and Excel VBA workflows; one of them assessed over 1,000 potential flood locations and removed most of the manual calculation and spatial analysis.</li>
           <li>Produce Preliminary Flood Risk, Hydrology and Hydraulic Reports, and draft methodologies for international tenders funded by the UNDP and the World Bank.</li>
@@ -482,8 +503,8 @@ p{margin:0 0 15px}
   <section class="band band-alt" id="projects">
     <div class="inner rv">
       <p class="label">Selected Projects</p>
-      <h2 class="head">Twelve projects across Türkiye's basins</h2>
-      <p class="body-2">All at Akar-Su Engineering and Consultancy since 2024, for the General Directorate of Water Management (SYGM), the State Hydraulic Works (DSİ), the General Directorate of Highways (KGM) and municipal clients.</p>
+      <h2 class="head">Twelve projects, from a basin plan to a single culvert</h2>
+      <p class="body-2">All at Akar-Su Engineering and Consultancy since 2024, for the General Directorate of Water Management (SYGM), the State Hydraulic Works (DSİ), the General Directorate of Highways (KGM), the municipalities of Gaziantep and Kahramanmaraş, and the Kurdistan Regional Government in Iraq.</p>
 
       <p class="pill-label">Ongoing</p>
       <div class="cards">
@@ -524,7 +545,7 @@ p{margin:0 0 15px}
         <div class="prow"><div class="pc">Gaziantep Mun.</div><div class="pb">
           <div class="pt">Samandöken, Nizip — Hydrological and Hydraulic Survey Report</div>
           <div class="pd">Hydrological studies and hydraulic modelling, end to end.</div></div></div>
-        <div class="prow"><div class="pc">K.maraş Mun.</div><div class="pb">
+        <div class="prow"><div class="pc">Kahramanmaraş</div><div class="pb">
           <div class="pt">Ekinözü — Hydrological and Hydraulic Survey Report</div>
           <div class="pd">Hydrological studies and hydraulic modelling, end to end.</div></div></div>
       </div>
@@ -592,18 +613,24 @@ p{margin:0 0 15px}
       <p class="label">Technical Skills</p>
       <h2 class="head">Methods and software</h2>
 
-      <p class="pill-label">Frequency analysis of extremes</p>
+      <p class="pill-label">Hydrology and hydraulics</p>
+      <ul class="pills">
+        <li>Flood risk assessment</li><li>Design discharge estimation</li>
+        <li>Floodplain delineation</li><li>River crossing &amp; culvert hydraulics</li>
+        <li>Basin master planning</li><li>Water balance computation</li>
+        <li>Water allocation modelling</li>
+      </ul>
+
+      <p class="pill-label">Statistical methods</p>
       <ul class="pills">
         <li>Univariate &amp; bivariate frequency analysis</li><li>Extreme value distributions</li>
         <li>Copula-based joint probability</li><li>Return period estimation</li>
-        <li>Regional frequency analysis</li><li>Goodness-of-fit testing</li>
-        <li>Mann-Kendall</li><li>Innovative Trend Analysis</li>
+        <li>Goodness-of-fit testing</li>
       </ul>
 
-      <p class="pill-label">Modelling and planning</p>
+      <p class="pill-label">Software</p>
       <ul class="pills">
         <li>HEC-HMS</li><li>HEC-RAS</li><li>SWAT+ &amp; QSWAT+</li><li>MODSIM</li><li>WEAP</li>
-        <li>Water balance computation</li><li>Floodplain mapping</li><li>Basin master planning</li>
       </ul>
 
       <p class="pill-label">Data, GIS and programming</p>
