@@ -379,21 +379,15 @@ p{margin:0 0 15px}
         <li>Flood risk assessment</li>
         <li>Flood risk management planning</li>
         <li>Flood frequency analysis</li>
-        <li>Design flood estimation</li>
-        <li>Ungauged catchment hydrology</li>
         <li>Rainfall–runoff modelling</li>
         <li>1D and 2D hydraulic modelling</li>
-        <li>Floodplain delineation</li>
-        <li>Geospatial analysis and automation</li>
       </ul>
 
       <p class="pill-label">In research</p>
       <ul class="pills">
         <li>Bivariate frequency analysis</li>
         <li>Copulas and joint probability</li>
-        <li>Extreme value distributions</li>
         <li>Heatwave characterization</li>
-        <li>Spatio-temporal data mining</li>
         <li>Geostatistics (kriging)</li>
       </ul>
       <div class="stats">
@@ -415,8 +409,8 @@ p{margin:0 0 15px}
       <div class="feature">
         <div class="k">Interest &middot; grounded in project practice</div>
         <div class="t">Flood risk assessment and management at basin scale</div>
-        <p>A flood management plan has to turn a hydrological record into a design discharge, then into a mapped floodplain, and finally into a decision about where risk is acceptable and what it costs to reduce it. I carry that chain end to end, and the step I keep returning to is how much of the uncertainty in the first number survives into the last one.</p>
-        <p class="who">Grounded in flood management planning for SYGM and basin master planning for DSİ — project practice rather than publication.</p>
+        <p>A flood risk management plan has to turn a hydrological record into a design flood, then into a mapped floodplain, and finally into a decision about where risk is acceptable and what it costs to reduce it. I carry that chain end to end — the hydrology, the hydraulic modelling, the mapping, and the measures that follow from it.</p>
+        <p class="who">Grounded in flood risk management planning for SYGM and basin master planning for DSİ — project practice rather than publication.</p>
       </div>
 
       <h3 class="sub-head">A heat wave is not one number</h3>
@@ -424,17 +418,17 @@ p{margin:0 0 15px}
       <div class="figwrap">
         <canvas id="surf" class="surf" role="img"
           aria-label="A slowly rotating three-dimensional surface showing the joint probability density of heat wave intensity and duration. The surface rises into a ridge where short, moderately hot spells are common, and falls away towards the long and very hot events that are rare."></canvas>
-        <p class="figcap"><b>Joint density of intensity and duration.</b> Height is how often a pair occurs. The ridge is where ordinary heat waves live — short and moderately hot. Design events sit out on the thin tail, where the surface has almost fallen to zero, and that is exactly where a single-variable analysis stops being able to tell two very different events apart. <i>Schematic surface, drawn to illustrate the idea.</i></p>
+        <p class="figcap"><b>Joint density of intensity and duration.</b> Height is how often a pair occurs. The ridge is where ordinary heat waves live — short and moderately hot. Design events sit out on the thin tail, where the surface has almost fallen to zero. A single-variable analysis cannot tell a short, very hot spell from a long, moderately hot one anywhere on this surface — but out on the tail, where the records are thinnest, getting that wrong costs the most. <i>Schematic surface, drawn to illustrate the idea.</i></p>
       </div>
 
       <div class="feature">
         <div class="k">M.Sc. thesis &middot; in progress</div>
         <div class="t">Two-Variable Frequency Analysis of Heat Waves — Assigning Joint Probability to Intensity and Duration</div>
-        <p>Developing a copula-based procedure for assigning joint probabilities and return periods to heat wave intensity–duration pairs, and for carrying station results across a region as a continuous surface.</p>
+        <p>Developing a copula-based procedure for assigning joint probabilities and return periods to heat wave intensity–duration pairs, and, where station coverage allows, for carrying those results across a region as a continuous surface.</p>
         <p class="who">Water Resources Laboratory, METU &middot; Supervisor: Prof. Dr. Elçin Kentel Erdoğan</p>
       </div>
 
-      <p class="body-2">Standard practice ranks heat waves by temperature alone. That makes a short, very hot spell and a long, moderately hot one look like the same kind of event, when the damage they do to water demand, reservoir evaporation and public health is not the same at all. Treating intensity and duration jointly changes which event a design value points to — and duration, recorded in whole days, is a discrete variable that the usual continuous machinery was not built for.</p>
+      <p class="body-2">In Türkiye, heat waves have so far been analysed one variable at a time. That makes a short, very hot spell and a long, moderately hot one look like the same kind of event, when the damage they do to water demand, reservoir evaporation and public health is not the same at all. Treating intensity and duration jointly can change which event a design value points to — and duration, recorded in whole days, is a discrete variable that the usual continuous machinery was not built for.</p>
     </div>
   </section>
 
@@ -615,30 +609,38 @@ p{margin:0 0 15px}
       <p class="label">Technical Skills</p>
       <h2 class="head">Methods and software</h2>
 
-      <p class="pill-label">Hydrology and hydraulics</p>
+      <p class="pill-label">Flood hydrology and hydraulics</p>
       <ul class="pills">
-        <li>Flood risk assessment</li><li>Design discharge estimation</li>
-        <li>Floodplain delineation</li><li>River crossing &amp; culvert hydraulics</li>
+        <li>Flood risk assessment</li><li>Flood risk management planning</li>
+        <li>Flood frequency analysis</li><li>Design flood estimation</li>
+        <li>Ungauged catchment hydrology</li><li>Rainfall–runoff modelling</li>
+        <li>1D and 2D hydraulic modelling</li><li>Floodplain delineation</li>
+        <li>River crossing &amp; culvert hydraulics</li>
+      </ul>
+
+      <p class="pill-label">Water resources planning</p>
+      <ul class="pills">
         <li>Basin master planning</li><li>Water balance computation</li>
         <li>Water allocation modelling</li>
       </ul>
 
-      <p class="pill-label">Statistical methods</p>
+      <p class="pill-label">Statistical and spatial methods</p>
       <ul class="pills">
         <li>Univariate &amp; bivariate frequency analysis</li><li>Extreme value distributions</li>
         <li>Copula-based joint probability</li><li>Return period estimation</li>
-        <li>Goodness-of-fit testing</li>
+        <li>Goodness-of-fit testing</li><li>Geostatistical interpolation (kriging)</li>
+        <li>Spatio-temporal data mining</li>
       </ul>
 
-      <p class="pill-label">Software</p>
+      <p class="pill-label">Modelling software</p>
       <ul class="pills">
         <li>HEC-HMS</li><li>HEC-RAS</li><li>SWAT+ &amp; QSWAT+</li><li>MODSIM</li><li>WEAP</li>
       </ul>
 
-      <p class="pill-label">Data, GIS and programming</p>
+      <p class="pill-label">GIS, CAD and programming</p>
       <ul class="pills">
-        <li>Python</li><li>Excel VBA</li><li>PostgreSQL</li><li>ArcGIS</li><li>QGIS (PyQGIS)</li>
-        <li>Civil 3D</li><li>AutoCAD</li><li>Workflow automation</li>
+        <li>ArcGIS</li><li>QGIS (PyQGIS)</li><li>Civil 3D</li><li>AutoCAD</li>
+        <li>Python</li><li>Excel VBA</li><li>PostgreSQL</li><li>Geoprocessing automation</li>
       </ul>
 
       <p class="pill-label">Languages</p>
