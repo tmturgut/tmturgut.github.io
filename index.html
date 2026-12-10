@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turgut Muhammet Turgut — Civil Engineer, Water Resources</title>
+<meta name="description" content="Civil engineer working on the frequency analysis of hydrometeorological extremes. M.Sc. candidate in Water Resources Management at METU and project engineer at Akar-Su Engineering and Consultancy.">
+<meta name="author" content="Turgut Muhammet Turgut">
+<meta property="og:title" content="Turgut Muhammet Turgut — Civil Engineer, Water Resources">
+<meta property="og:description" content="Frequency analysis of hydrometeorological extremes. M.Sc. candidate at METU; project engineer at Akar-Su Engineering and Consultancy.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="photo.jpg">
+<link rel="icon" type="image/png" sizes="180x180" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* ===========================================================
+   palette — from the seminar deck (Ocean Gradient)
+   =========================================================== */
+:root{
+  --navy:#21295C;      /* midnight  */
+  --blue:#065A82;      /* deep blue */
+  --teal:#1C7293;      /* teal      */
+  --amber:#E08A3C;     /* warm accent, used sparingly */
+  --paper:#E7EEF5;
+  --paper-2:#DFE9F2;
+  --surface:#FFFFFF;
+  --surface-2:#EEF2F6;
+  --ink:#1D2430;
+  --ink-2:#47525F;
+  --muted:#76828F;
+  --rule:#E0E6EC;
+  --rule-2:#EDF1F5;
+  --tint:rgba(6,90,130,.08);
+  --shadow:0 1px 2px rgba(33,41,92,.05), 0 10px 26px rgba(33,41,92,.07);
+  --shadow-lift:0 3px 8px rgba(33,41,92,.09), 0 20px 44px rgba(33,41,92,.13);
+  --serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --side:304px;
+  --gut:clamp(20px,4vw,56px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);
+  font-size:clamp(15.5px,.3vw+15px,16.8px);line-height:1.68;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--paper)}
+
+/* ---- drifting contour field behind everything ---- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(165deg,var(--paper-2) 0%,var(--paper) 46%,#EDF3F8 100%)}
+.bg svg{position:absolute;left:-6%;width:112%;top:-18%;height:136%;
+  color:var(--navy);will-change:transform}
+.bg .l1{opacity:.05}
+.bg .l2{opacity:.038}
+.bg .l3{opacity:.028}
+
+/* ---- scroll progress ---- */
+.prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:400;
+  background:linear-gradient(90deg,var(--teal),var(--blue));
+  box-shadow:0 0 10px rgba(6,90,130,.35)}
+
+.shell{position:relative;z-index:1}
+img{max-width:100%;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--teal)}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:5px}
+.skip{position:absolute;left:-9999px;top:0;z-index:500;background:var(--navy);
+  color:#fff;padding:12px 18px;font-weight:600;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+@media (min-width:1000px){.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}}
+
+/* ---------------- sidebar ---------------- */
+.side{position:relative;background:var(--surface);border-bottom:1px solid var(--rule);
+  padding:clamp(22px,4vw,30px) var(--gut);overflow:hidden}
+@media (min-width:1000px){
+  .side{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;
+    border-bottom:none;border-right:1px solid var(--rule);
+    padding:34px 24px 24px 32px;display:flex;flex-direction:column;scrollbar-width:thin}
+}
+/* slow-drifting contour backdrop — hydrology, not decoration */
+.side-bg{position:absolute;inset:-40px -30px auto -30px;height:360px;z-index:0;
+  color:var(--navy);opacity:.075;pointer-events:none}
+.side-bg path{animation:drift 26s ease-in-out infinite alternate}
+.side-bg path:nth-child(2){animation-duration:31s}
+.side-bg path:nth-child(3){animation-duration:36s}
+.side-bg path:nth-child(4){animation-duration:41s}
+.side-bg path:nth-child(5){animation-duration:46s}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
+.side > *:not(.side-bg){position:relative;z-index:1}
+
+.side-top{display:flex;gap:18px;align-items:center}
+@media (min-width:1000px){.side-top{display:block}}
+.portrait{width:120px;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;
+  border:3px solid var(--surface);background:var(--surface-2);
+  box-shadow:0 0 0 1px var(--rule),0 8px 22px rgba(33,41,92,.14);flex:0 0 auto}
+.portrait-fb{width:120px;aspect-ratio:1;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:36px;flex:0 0 auto}
+.me-name{font-family:var(--serif);font-size:clamp(24px,2.3vw,28px);font-weight:400;color:var(--navy);
+  margin:16px 0 5px;line-height:1.14;letter-spacing:-.012em}
+@media (max-width:999px){.me-name{margin:0 0 4px}}
+.me-role{font-size:13.6px;color:var(--muted);line-height:1.5;margin:0}
+
+.vnav{margin:22px 0 0;padding:0 0 0 1px;list-style:none;border-left:1px solid var(--rule)}
+.vnav a{display:block;text-decoration:none;font-size:14.6px;color:var(--ink-2);
+  padding:6px 0 6px 15px;margin-left:-1px;border-left:2px solid transparent;
+  transition:color .16s,border-color .16s}
+.vnav a:hover{color:var(--navy)}
+.vnav a[aria-current="true"]{color:var(--blue);font-weight:600;border-left-color:var(--blue)}
+
+.side-btns{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.b{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13.4px;
+  font-weight:600;padding:7px 13px;border-radius:7px;border:1px solid var(--rule);
+  background:var(--surface);color:var(--ink-2);transition:border-color .16s,color .16s,transform .16s}
+.b:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+.b svg{width:14px;height:14px}
+.b-fill{background:var(--blue);border-color:var(--blue);color:#fff}
+.b-fill:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.idline{margin-top:20px;font-size:12.6px;color:var(--muted);display:flex;flex-direction:column;gap:7px}
+.idline > div{display:flex;align-items:center;flex-wrap:wrap;row-gap:3px}
+.idline .k{color:var(--ink-2);margin-right:5px}
+.idline b{color:var(--navy);font-weight:600;letter-spacing:.02em}
+.cp{display:inline-flex;align-items:center;font:inherit;cursor:pointer;border:1px solid var(--rule);
+  background:var(--surface);color:var(--muted);border-radius:5px;padding:1px 7px;font-size:11.4px;
+  margin-left:5px;transition:border-color .15s,color .15s}
+.cp:hover{border-color:var(--blue);color:var(--blue)}
+.side-foot{margin-top:auto;padding-top:22px;font-size:12.2px;color:var(--muted)}
+
+/* ---------------- content ---------------- */
+.content{min-width:0}
+.band{padding:clamp(34px,5.4vw,62px) var(--gut);border-bottom:1px solid var(--rule-2);scroll-margin-top:12px}
+.band-alt{background:var(--surface)}
+.inner{max-width:770px}
+.label{font-size:11.6px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--blue);margin:0 0 12px}
+.head{font-family:var(--serif);font-weight:400;color:var(--navy);
+  font-size:clamp(25px,3.3vw,36px);line-height:1.17;margin:0 0 22px;letter-spacing:-.016em}
+.statement{font-family:var(--serif);font-weight:400;color:var(--navy);
+  font-size:clamp(25px,3.5vw,39px);line-height:1.22;margin:0 0 24px;letter-spacing:-.018em}
+.statement em{font-style:italic;color:var(--teal)}
+p{margin:0 0 15px}
+.body-2{color:var(--ink-2)}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.pills li{font-size:13.4px;padding:6px 14px;border-radius:999px;background:var(--surface);
+  color:var(--ink-2);border:1px solid var(--rule);transition:border-color .15s,color .15s}
+.pills li:hover{border-color:var(--teal);color:var(--teal)}
+.band-alt .pills li{background:var(--paper)}
+.pill-label{font-size:11.4px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--blue);margin:22px 0 10px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:26px 0 0}
+.stat{background:var(--surface);padding:15px 17px}
+.band-alt .stat{background:var(--paper)}
+.stat .n{font-family:var(--serif);font-size:clamp(22px,2.6vw,27px);color:var(--navy);
+  line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.6px;color:var(--muted);margin-top:2px;line-height:1.42}
+
+.ent{padding:20px 0;border-top:1px solid var(--rule-2)}
+.ent:first-of-type{border-top:none;padding-top:4px}
+.ent-h{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline;margin-bottom:3px}
+.ent-t{font-family:var(--serif);font-size:clamp(18px,2vw,21px);color:var(--navy);line-height:1.3;margin:0}
+.ent-t .org{color:var(--teal)}
+.ent-d{font-size:13.4px;color:var(--muted);white-space:nowrap}
+.ent-m{font-size:13.6px;color:var(--muted);margin:0 0 9px}
+.ent ul{margin:9px 0 0;padding-left:19px;color:var(--ink-2)}
+.ent li{margin-bottom:6px}
+.ent li::marker{color:var(--teal)}
+
+.cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:11px;padding:17px 18px;
+  border-top:3px solid var(--amber);display:flex;flex-direction:column;
+  transition:transform .18s,box-shadow .18s}
+.band-alt .card{background:var(--paper)}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.card .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:7px}
+.card .t{font-family:var(--serif);font-size:17.5px;color:var(--navy);line-height:1.32;margin-bottom:8px}
+.card .r{font-size:14.4px;color:var(--ink-2);margin:0;line-height:1.56}
+.card-done{border-top-color:var(--rule)}
+
+.feature{background:var(--navy);color:#fff;border-radius:13px;padding:clamp(22px,3vw,30px);
+  margin:0 0 24px;box-shadow:var(--shadow)}
+.feature .k{font-size:11.2px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:10px}
+.feature .t{font-family:var(--serif);font-size:clamp(21px,2.7vw,27px);line-height:1.26;
+  margin:0 0 10px;letter-spacing:-.012em}
+.feature p{color:rgba(255,255,255,.88);font-size:15px;margin:0 0 8px}
+.feature p:last-child{margin-bottom:0}
+.feature .who{font-size:13.6px;color:rgba(255,255,255,.66)}
+
+/* ----- rotating 3-D density surface ----- */
+.figwrap{background:linear-gradient(170deg,#152046 0%,var(--navy) 55%,#1A2A58 100%);
+  border-radius:14px;padding:10px 10px 16px;margin:0 0 24px;box-shadow:var(--shadow-lift)}
+.surf{width:100%;height:auto;display:block;border-radius:9px}
+.figcap{font-size:13px;color:rgba(255,255,255,.76);margin:12px 8px 0;line-height:1.55}
+.figcap b{color:#fff}
+.figcap i{color:rgba(255,255,255,.5)}
+
+/* ----- compact project list (completed work) ----- */
+.plist{border-top:1px solid var(--rule);margin-top:4px}
+.prow{display:flex;gap:16px;align-items:baseline;padding:13px 2px;
+  border-bottom:1px solid var(--rule-2);transition:background .16s,padding-left .16s}
+.prow:hover{background:var(--tint);padding-left:8px}
+.prow .pc{flex:0 0 132px;font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);padding-top:3px}
+.prow .pb{flex:1 1 auto;min-width:0}
+.prow .pt{font-family:var(--serif);font-size:16.5px;color:var(--navy);line-height:1.34}
+.prow .pd{font-size:14px;color:var(--ink-2);margin-top:2px}
+@media (max-width:620px){
+  .prow{flex-direction:column;gap:3px}
+  .prow .pc{flex:none;padding-top:0}
+}
+
+.pub{padding:16px 0;border-top:1px solid var(--rule-2);display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.pub:first-of-type{border-top:none}
+.st{flex:0 0 auto;font-size:10.6px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 9px;border-radius:5px;border:1px solid var(--blue);color:var(--blue);margin-top:3px}
+.st-soft{border-color:var(--rule);color:var(--muted)}
+.pub .c{flex:1 1 300px;min-width:0;margin:0;font-size:15.2px;line-height:1.6;color:var(--ink-2)}
+.pub .c em{color:var(--navy)}
+.me{color:var(--navy);font-weight:600}
+
+.foot{padding:26px var(--gut) 40px;font-size:13.4px;color:var(--muted);border-top:1px solid var(--rule)}
+.foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule)}
+.foot a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.foot .row{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.foot-id{display:none;flex-direction:column;gap:6px;margin-bottom:14px;font-size:12.8px;color:var(--muted)}
+.foot-id > div{display:flex;align-items:center;flex-wrap:wrap;row-gap:3px}
+.foot-id .k{color:var(--ink-2);margin-right:5px}
+.foot-id b{color:var(--navy);font-weight:600}
+
+.js .rv{opacity:0;transform:translateY(12px)}
+@media (prefers-reduced-motion:no-preference){.js .rv{transition:opacity .55s ease,transform .55s ease}}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+  .card:hover,.b:hover{transform:none}
+  .side-bg path{animation:none}
+}
+
+@media (max-width:999px){
+  .side{display:block}
+  .vnav{display:flex;gap:2px;overflow-x:auto;border-left:none;border-top:1px solid var(--rule);
+    margin:20px -4px 0;padding:9px 0 2px;scrollbar-width:none;-ms-overflow-style:none}
+  .vnav::-webkit-scrollbar{display:none}
+  .vnav li{flex:0 0 auto}
+  .vnav a{padding:6px 11px;border-left:none;border-bottom:2px solid transparent;white-space:nowrap;
+    border-radius:6px 6px 0 0;margin-left:0}
+  .vnav a[aria-current="true"]{border-left-color:transparent;border-bottom-color:var(--blue);background:var(--tint)}
+  .portrait,.portrait-fb{width:92px}
+  .side .idline,.side .side-foot{display:none}
+  .foot-id{display:flex}
+}
+@media (max-width:560px){
+  .side-top{flex-direction:column;align-items:flex-start;gap:14px}
+  .ent-h{flex-direction:column;gap:2px}
+  .ent-d{white-space:normal}
+}
+@media print{
+  .side,.foot,.replay{display:none !important}
+  .shell{display:block}
+  body{background:#fff;font-size:10.5pt}
+  .band{padding:12pt 0;border:none;break-inside:avoid}
+  .card,.feature,.figwrap{box-shadow:none;break-inside:avoid}
+  .feature{background:#fff;color:#000;border:1px solid #999}
+  .feature .t,.feature p,.feature .who,.feature .k{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<div class="bg" aria-hidden="true">
+  <svg class="l1" id="bgl1" viewBox="0 0 1200 900" preserveAspectRatio="none" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M-60 820 C 180 760, 380 870, 620 790 S 1020 690, 1260 772"/>
+      <path d="M-60 700 C 180 630, 380 752, 620 666 S 1020 556, 1260 646"/>
+      <path d="M-60 580 C 180 502, 380 634, 620 542 S 1020 422, 1260 520"/>
+      <path d="M-60 460 C 180 374, 380 516, 620 418 S 1020 288, 1260 394"/>
+      <path d="M-60 340 C 180 246, 380 398, 620 294 S 1020 154, 1260 268"/>
+      <path d="M-60 220 C 180 118, 380 280, 620 170 S 1020 20, 1260 142"/>
+    </g>
+  </svg>
+  <svg class="l2" id="bgl2" viewBox="0 0 1200 900" preserveAspectRatio="none" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M-60 880 C 220 790, 420 920, 680 830 S 1040 700, 1260 800"/>
+      <path d="M-60 640 C 220 540, 420 684, 680 580 S 1040 440, 1260 548"/>
+      <path d="M-60 400 C 220 292, 420 444, 680 332 S 1040 182, 1260 298"/>
+      <path d="M-60 160 C 220 44, 420 204, 680 84 S 1040 -76, 1260 48"/>
+    </g>
+  </svg>
+  <svg class="l3" id="bgl3" viewBox="0 0 1200 900" preserveAspectRatio="none" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="3.4">
+      <path d="M-60 760 C 260 640, 460 800, 740 690 S 1060 540, 1260 660"/>
+      <path d="M-60 380 C 260 250, 460 420, 740 300 S 1060 140, 1260 268"/>
+    </g>
+  </svg>
+</div>
+
+<div class="shell">
+
+<!-- =================== SIDEBAR =================== -->
+<aside class="side">
+  <svg class="side-bg" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M-30 330 C 70 290, 150 350, 250 300 S 380 240, 440 286"/>
+      <path d="M-30 288 C 70 244, 150 308, 250 256 S 380 194, 440 242"/>
+      <path d="M-30 246 C 70 198, 150 266, 250 212 S 380 148, 440 198"/>
+      <path d="M-30 204 C 70 152, 150 224, 250 168 S 380 102, 440 154"/>
+      <path d="M-30 162 C 70 106, 150 182, 250 124 S 380 56, 440 110"/>
+    </g>
+  </svg>
+
+  <div class="side-top">
+    <img class="portrait" src="photo.jpg" alt="Portrait of Turgut Muhammet Turgut" width="120" height="120"
+         onerror="this.outerHTML='&lt;div class=&quot;portrait-fb&quot; aria-hidden=&quot;true&quot;&gt;TMT&lt;/div&gt;'">
+    <div>
+      <h1 class="me-name">Turgut Muhammet Turgut</h1>
+      <p class="me-role">Civil Engineer &middot; Water Resources<br>M.Sc. Candidate, METU</p>
+    </div>
+  </div>
+
+  <nav aria-label="Sections">
+    <ul class="vnav">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#volunteering">Volunteering</a></li>
+    </ul>
+  </nav>
+
+  <div class="side-btns">
+    <a class="b b-fill" href="Turgut_Muhammet_Turgut_CV.pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+      CV (PDF)
+    </a>
+    <a class="b" href="https://scholar.google.com/citations?user=tjFk_wEAAAAJ">Google Scholar</a>
+    <a class="b" href="https://orcid.org/0009-0007-6175-6839">ORCID</a>
+    <a class="b" href="https://www.linkedin.com/in/Turgut-Muhammet">LinkedIn</a>
+    <a class="b" href="https://github.com/tmturgut">GitHub</a>
+  </div>
+
+  <div class="idline">
+    <div><span class="k">ORCID iD</span> <b>0009-0007-6175-6839</b>
+      <button class="cp" type="button" data-copy="0009-0007-6175-6839">Copy</button></div>
+    <div>turgut.turgut@metu.edu.tr
+      <button class="cp" type="button" data-copy="turgut.turgut@metu.edu.tr">Copy</button></div>
+    <div>turguteu@gmail.com
+      <button class="cp" type="button" data-copy="turguteu@gmail.com">Copy</button></div>
+    <div>Ankara, Türkiye</div>
+  </div>
+
+  <div class="side-foot">Last updated December 2026.</div>
+</aside>
+
+<!-- =================== CONTENT =================== -->
+<main class="content" id="main">
+
+  <section class="band" id="profile">
+    <div class="inner rv">
+      <p class="label">Profile</p>
+      <p class="statement">I work on the frequency analysis of <em>hydrometeorological extremes</em> — on how to attach a probability to an event that has more than one dimension.</p>
+      <p class="body-2">Civil engineer and M.Sc. candidate in Water Resources Management at Middle East Technical University. I build hydrologic and hydraulic models for flood management and basin-scale master planning at Akar-Su Engineering and Consultancy, and I carry the same question into research.</p>
+      <ul class="pills">
+        <li>Bivariate frequency analysis</li>
+        <li>Copulas and joint probability</li>
+        <li>Return period estimation</li>
+        <li>Regional frequency analysis</li>
+        <li>Heat waves and compound extremes</li>
+        <li>Extreme value distributions</li>
+        <li>Flood risk management</li>
+        <li>Hydrologic and hydraulic modelling</li>
+        <li>Spatial interpolation and GIS</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><div class="n" data-count="12">12</div><div class="l">projects since 2024</div></div>
+        <div class="stat"><div class="n" data-count="3">3</div><div class="l">client institutions</div></div>
+        <div class="stat"><div class="n" data-count="1000" data-suffix=" km²">1,000 km²</div><div class="l">largest floodplain modelled</div></div>
+        <div class="stat"><div class="n" data-count="2">2</div><div class="l">EU volunteering programmes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- research, with the animated figure ---------- -->
+  <section class="band band-alt" id="research">
+    <div class="inner rv">
+      <p class="label">Research</p>
+      <h2 class="head">A heat wave is not one number</h2>
+
+      <div class="figwrap">
+        <canvas id="surf" class="surf" role="img"
+          aria-label="A slowly rotating three-dimensional surface showing the joint probability density of heat wave intensity and duration. The surface rises into a ridge where short, moderately hot spells are common, and falls away towards the long and very hot events that are rare."></canvas>
+        <p class="figcap"><b>Joint density of intensity and duration.</b> Height is how often a pair occurs. The ridge is where ordinary heat waves live — short and moderately hot. Design events sit out on the thin tail, where the surface has almost fallen to zero, and that is exactly where a single-variable analysis stops being able to tell two very different events apart. <i>Schematic surface, drawn to illustrate the idea.</i></p>
+      </div>
+
+      <div class="feature">
+        <div class="k">M.Sc. thesis &middot; in progress</div>
+        <div class="t">Two-Variable Frequency Analysis of Heat Waves — Assigning Joint Probability to Intensity and Duration</div>
+        <p>Developing a copula-based procedure for assigning joint probabilities and return periods to heat wave intensity–duration pairs, and for carrying station results across a region as a continuous surface.</p>
+        <p class="who">Water Resources Laboratory, METU &middot; Supervisor: Prof. Dr. Elçin Kentel Erdoğan</p>
+      </div>
+
+      <p class="body-2">Standard practice ranks heat waves by temperature alone. That makes a short, very hot spell and a long, moderately hot one look like the same kind of event, when the damage they do to water demand, reservoir evaporation and public health is not the same at all. Treating intensity and duration jointly changes which event a design value points to — and duration, recorded in whole days, is a discrete variable that the usual continuous machinery was not built for.</p>
+    </div>
+  </section>
+
+  <section class="band" id="experience">
+    <div class="inner rv">
+      <p class="label">Professional Experience</p>
+      <h2 class="head">Flood risk, from the field to the report</h2>
+
+      <div class="ent">
+        <div class="ent-h">
+          <p class="ent-t"><span class="org">Akar-Su Engineering and Consultancy</span> &middot; Project Engineer</p>
+          <span class="ent-d">Oct 2024 – present</span>
+        </div>
+        <p class="ent-m">Ankara, Türkiye &middot; full-time</p>
+        <ul>
+          <li>Run the hydrology of the <b>Burdur–Akarçay Basins Flood Management Plan</b> update for SYGM end to end — data classification, field inspection, hydrological modelling, hydraulic modelling and technical reporting.</li>
+          <li>Model the <b>Meriç, Ergene and Marmara basins</b> for the DSİ Master Plan with SWAT+, QSWAT+, MODSIM and HEC-HMS, working in both the planning (operations) and hydrologic modelling departments.</li>
+          <li>Carry the hydrology and hydraulics of seven highway, bridge and settlement projects for KGM, DSİ and municipalities — among them the <b>Çorum–Merzifon–Mecitözü</b> and <b>Demirci–Selendi</b> highways, the <b>Zara Stream</b> crossings and the <b>Niksar–Almus</b> bridge — covering floodplains of up to 1,000&nbsp;km².</li>
+          <li>Provide the modelling support for the <b>Sakarya and Susurluk</b> sectoral water allocation plans (WEAP) and for baseflow separation in the <b>Aras Basin</b> hydrogeological survey, including the automation of both workflows.</li>
+          <li>Build automated GIS, Python and Excel VBA workflows; one of them assessed over 1,000 potential flood locations and removed most of the manual calculation and spatial analysis.</li>
+          <li>Produce Preliminary Flood Risk, Hydrology and Hydraulic Reports, and draft methodologies for international tenders funded by the UNDP and the World Bank.</li>
+        </ul>
+      </div>
+
+      <div class="ent">
+        <div class="ent-h">
+          <p class="ent-t"><span class="org">Akar-Su Engineering and Consultancy</span> &middot; Intern</p>
+          <span class="ent-d">Aug – Oct 2024</span>
+        </div>
+        <ul><li>Reservoir extent mapping, spillway and bottom outlet design in AutoCAD and Civil 3D; introduction to dam and flood management projects with GIS.</li></ul>
+      </div>
+
+      <div class="ent">
+        <div class="ent-h">
+          <p class="ent-t">Residential Design and Construction Projects &middot; Volunteer Intern</p>
+          <span class="ent-d">Sep 2022 – May 2024</span>
+        </div>
+        <ul><li>Supported design, restoration and construction of residential projects using AutoCAD and Revit.</li></ul>
+      </div>
+
+      <div class="ent">
+        <div class="ent-h">
+          <p class="ent-t"><span class="org">Yüksel Proje</span> &middot; Intern, R&amp;D</p>
+          <span class="ent-d">Aug – Sep 2022</span>
+        </div>
+        <ul><li>BIM applications with AutoCAD, Revit and Navisworks.</li></ul>
+      </div>
+
+      <div class="ent">
+        <div class="ent-h">
+          <p class="ent-t"><span class="org">ISSD</span> &middot; Intern</p>
+          <span class="ent-d">Apr – May 2022</span>
+        </div>
+        <ul><li>Highway signalisation studies in PTV Vissim, focusing on T-junction optimisation.</li></ul>
+      </div>
+
+      <div class="ent">
+        <div class="ent-h">
+          <p class="ent-t"><span class="org">General Directorate of Highways (KGM)</span> &middot; Intern, 1st Regional Directorate</p>
+          <span class="ent-d">Aug – Sep 2021</span>
+        </div>
+        <p class="ent-m">Istanbul, Türkiye</p>
+        <ul><li>Geotechnical and asphalt works on the Northern Marmara Highway project, including the Sazlıdere Bridge.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="projects">
+    <div class="inner rv">
+      <p class="label">Selected Projects</p>
+      <h2 class="head">Twelve projects across Türkiye's basins</h2>
+      <p class="body-2">All at Akar-Su Engineering and Consultancy since 2024, for the General Directorate of Water Management (SYGM), the State Hydraulic Works (DSİ), the General Directorate of Highways (KGM) and municipal clients.</p>
+
+      <p class="pill-label">Ongoing</p>
+      <div class="cards">
+        <article class="card"><div class="k">SYGM</div>
+          <div class="t">Burdur–Akarçay Basins Flood Management Plan, Update</div>
+          <p class="r">Hydrological studies and hydrological modelling, carried end to end.</p></article>
+        <article class="card"><div class="k">DSİ</div>
+          <div class="t">Meriç–Ergene–Marmara Basins Master Plan</div>
+          <p class="r">Basin and sub-basin scale modelling with SWAT+, QSWAT+, MODSIM and HEC-HMS, in the planning (operations) and hydrologic modelling departments.</p></article>
+        <article class="card"><div class="k">DSİ</div>
+          <div class="t">Aras Basin Hydrogeological Survey</div>
+          <p class="r">Software support for baseflow separation and automation of the analysis workflow.</p></article>
+        <article class="card"><div class="k">Iraq</div>
+          <div class="t">Bawanur Dam — Design Review and Detailed Design</div>
+          <p class="r">Hydraulic modelling.</p></article>
+      </div>
+
+      <p class="pill-label">Completed</p>
+      <div class="plist">
+        <div class="prow"><div class="pc">SYGM</div><div class="pb">
+          <div class="pt">Sakarya and Susurluk Basins Sectoral Water Allocation Plans</div>
+          <div class="pd">Software and technical support for the WEAP allocation model.</div></div></div>
+        <div class="prow"><div class="pc">KGM / DSİ</div><div class="pb">
+          <div class="pt">Çorum–Merzifon Junction – Mecitözü – (Amasya–Turhal) Junction Highway, km 0+000–61+841</div>
+          <div class="pd">Hydrological studies and hydraulic modelling of river crossings, end to end.</div></div></div>
+        <div class="prow"><div class="pc">KGM / DSİ</div><div class="pb">
+          <div class="pt">Demirci–Selendi Highway, km 0+000–44+500</div>
+          <div class="pd">Hydrological and hydraulic modelling, end to end.</div></div></div>
+        <div class="prow"><div class="pc">KGM / DSİ</div><div class="pb">
+          <div class="pt">Aybastı Ring Road — Final Design, Survey and Consultancy</div>
+          <div class="pd">Hydrological studies and hydraulic modelling, end to end.</div></div></div>
+        <div class="prow"><div class="pc">KGM / DSİ</div><div class="pb">
+          <div class="pt">Niksar Junction – Almus Provincial Road — bridge at km 0+140, Tokat</div>
+          <div class="pd">Hydraulic model design for the bridge.</div></div></div>
+        <div class="prow"><div class="pc">KGM / DSİ</div><div class="pb">
+          <div class="pt">Zara Stream — Bridge and Culvert Sizing</div>
+          <div class="pd">Hydraulic model design for bridge and culvert dimensioning.</div></div></div>
+        <div class="prow"><div class="pc">Gaziantep Mun.</div><div class="pb">
+          <div class="pt">Samandöken, Nizip — Hydrological and Hydraulic Survey Report</div>
+          <div class="pd">Hydrological studies and hydraulic modelling, end to end.</div></div></div>
+        <div class="prow"><div class="pc">K.maraş Mun.</div><div class="pb">
+          <div class="pt">Ekinözü — Hydrological and Hydraulic Survey Report</div>
+          <div class="pd">Hydrological studies and hydraulic modelling, end to end.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="publications">
+    <div class="inner rv">
+      <p class="label">Publications</p>
+      <h2 class="head">Published work</h2>
+
+      <p class="pill-label">Journal articles</p>
+      <div class="pub">
+        <span class="st">Accepted</span>
+        <p class="c">Tuğrul, T., Oruç, S., <span class="me">Turgut, T. M.</span>, Pınarlık, M., Hınıs, M. A. “Trend analysis of heating degree days in selected regions of Norway using innovative trend analysis, innovative polygon trend analysis, and modified Mann-Kendall methods.”</p>
+      </div>
+      <div class="pub">
+        <span class="st st-soft">Under review</span>
+        <p class="c">“Negative transfer in cross-station heating degree day forecasting: a leakage-free benchmark for data-scarce heating planning in Norway.” <em>Theoretical and Applied Climatology</em>, submitted May 2026.</p>
+      </div>
+
+      <p class="pill-label">Conference papers</p>
+      <div class="pub">
+        <span class="st st-soft">Oct 2026</span>
+        <p class="c">Vanolya, M., Gülücük Barlas, N., <span class="me">Turgut, T. M.</span> “İznik Gölü Su Mevcudiyetinin Budyko Eğrisi ile Değerlendirilmesi ve Geleceğe Yönelik Tahmini” <em>[Assessment of water availability in Lake İznik using the Budyko framework and its projection into the future]</em>. 6th National Water Engineering Symposium, General Directorate of State Hydraulic Works (DSİ), 19–23 October 2026, İznik, Bursa, Türkiye.</p>
+      </div>
+
+      <p style="font-size:13.8px;color:var(--muted);margin-top:18px">
+        Full and up-to-date list on
+        <a href="https://scholar.google.com/citations?user=tjFk_wEAAAAJ">Google Scholar</a> and
+        <a href="https://orcid.org/0009-0007-6175-6839">ORCID</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="education">
+    <div class="inner rv">
+      <p class="label">Education</p>
+      <h2 class="head">Where I trained</h2>
+
+      <div class="ent">
+        <div class="ent-h">
+          <p class="ent-t"><span class="org">Middle East Technical University</span> &middot; M.Sc.</p>
+          <span class="ent-d">Sep 2025 – present</span>
+        </div>
+        <p class="ent-m">Civil Engineering — Water Resources Management &middot; Ankara, Türkiye</p>
+        <ul>
+          <li><b>Thesis (in progress):</b> “Two-Variable Frequency Analysis of Heat Waves — Assigning Joint Probability to Intensity and Duration.” Supervisor: Prof. Dr. Elçin Kentel Erdoğan.</li>
+          <li>Coursework: Water Resources System Engineering; Spatio-Temporal Data Mining; Soft Computing Methods for Water Resources Management; Geographic Information Systems; Introduction to FIDIC.</li>
+        </ul>
+      </div>
+
+      <div class="ent">
+        <div class="ent-h">
+          <p class="ent-t"><span class="org">Hacettepe University</span> &middot; B.Sc.</p>
+          <span class="ent-d">Sep 2018 – Sep 2024</span>
+        </div>
+        <p class="ent-m">Civil Engineering &middot; 100% English-medium instruction &middot; GPA 3.03 / 4.00 &middot; Ankara, Türkiye</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="inner rv">
+      <p class="label">Technical Skills</p>
+      <h2 class="head">Methods and software</h2>
+
+      <p class="pill-label">Frequency analysis of extremes</p>
+      <ul class="pills">
+        <li>Univariate &amp; bivariate frequency analysis</li><li>Extreme value distributions</li>
+        <li>Copula-based joint probability</li><li>Return period estimation</li>
+        <li>Regional frequency analysis</li><li>Goodness-of-fit testing</li>
+        <li>Mann-Kendall</li><li>Innovative Trend Analysis</li>
+      </ul>
+
+      <p class="pill-label">Modelling and planning</p>
+      <ul class="pills">
+        <li>HEC-HMS</li><li>HEC-RAS</li><li>SWAT+ &amp; QSWAT+</li><li>MODSIM</li><li>WEAP</li>
+        <li>Water balance computation</li><li>Floodplain mapping</li><li>Basin master planning</li>
+      </ul>
+
+      <p class="pill-label">Data, GIS and programming</p>
+      <ul class="pills">
+        <li>Python</li><li>Excel VBA</li><li>PostgreSQL</li><li>ArcGIS</li><li>QGIS (PyQGIS)</li>
+        <li>Civil 3D</li><li>AutoCAD</li><li>Workflow automation</li>
+      </ul>
+
+      <p class="pill-label">Languages</p>
+      <ul class="pills"><li>Turkish — native</li><li>English — professional working proficiency</li></ul>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="volunteering">
+    <div class="inner rv">
+      <p class="label">Volunteering and Certificates</p>
+      <h2 class="head">Outside the office</h2>
+      <div class="cards">
+        <article class="card"><div class="k">European Union programme &middot; 2022</div>
+          <div class="t">Volunteer — Romania</div>
+          <p class="r">Worked with Ukrainian refugees, supporting reception and day-to-day assistance. Participant Certificate, European Union.</p></article>
+        <article class="card"><div class="k">European Union programme &middot; 2022</div>
+          <div class="t">Volunteer — Greece</div>
+          <p class="r">Delivered empowerment training for migrant women. Participant Certificate, European Union.</p></article>
+        <article class="card card-done"><div class="k">Certificate &middot; 2025</div>
+          <div class="t">Project Management — IBMI</div>
+          <p class="r">Project management, leadership and team development, change management, risk management.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-id">
+      <div><span class="k">ORCID iD</span> <b>0009-0007-6175-6839</b>
+        <button class="cp" type="button" data-copy="0009-0007-6175-6839">Copy</button></div>
+      <div>turgut.turgut@metu.edu.tr
+        <button class="cp" type="button" data-copy="turgut.turgut@metu.edu.tr">Copy</button></div>
+      <div>turguteu@gmail.com
+        <button class="cp" type="button" data-copy="turguteu@gmail.com">Copy</button></div>
+    </div>
+    <div class="row">
+      <a href="Turgut_Muhammet_Turgut_CV.pdf">CV (PDF)</a>
+      <a href="https://scholar.google.com/citations?user=tjFk_wEAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0009-0007-6175-6839">ORCID</a>
+      <a href="https://www.linkedin.com/in/Turgut-Muhammet">LinkedIn</a>
+      <a href="https://github.com/tmturgut">GitHub</a>
+    </div>
+    Turgut Muhammet Turgut &middot; Ankara, Türkiye &middot; Last updated December 2026.
+  </footer>
+
+</main>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- scroll: progress bar + parallax contour layers ---------- */
+(function(){
+  var prog=document.getElementById('prog');
+  var l1=document.getElementById('bgl1'), l2=document.getElementById('bgl2'), l3=document.getElementById('bgl3');
+  var ticking=false;
+  function onScroll(){
+    var y=window.pageYOffset||document.documentElement.scrollTop;
+    var h=(document.documentElement.scrollHeight-window.innerHeight)||1;
+    if(prog) prog.style.width=(Math.min(1,y/h)*100).toFixed(2)+'%';
+    if(!reduce){
+      /* each layer drifts at its own rate — depth without noise */
+      if(l1) l1.style.transform='translate3d(0,'+(-y*0.035).toFixed(1)+'px,0)';
+      if(l2) l2.style.transform='translate3d('+(y*0.012).toFixed(1)+'px,'+(-y*0.075).toFixed(1)+'px,0)';
+      if(l3) l3.style.transform='translate3d('+(-y*0.018).toFixed(1)+'px,'+(-y*0.125).toFixed(1)+'px,0)';
+    }
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(onScroll); }
+  },{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  onScroll();
+})();
+
+/* ---------- reveal on scroll ---------- */
+var rv = [].slice.call(document.querySelectorAll('.rv'));
+if(!('IntersectionObserver' in window)){ rv.forEach(function(e){e.classList.add('in')}); }
+else{
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -6% 0px',threshold:.04});
+  rv.forEach(function(e){io.observe(e)});
+}
+
+/* ---------- scroll spy ---------- */
+var links = [].slice.call(document.querySelectorAll('.vnav a'));
+var secs = links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+if('IntersectionObserver' in window && secs.length){
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(a){a.removeAttribute('aria-current')});
+      for(var i=0;i<links.length;i++){
+        if(links[i].getAttribute('href')==='#'+e.target.id){ links[i].setAttribute('aria-current','true'); break; }
+      }
+    });
+  },{rootMargin:'-12% 0px -75% 0px'});
+  secs.forEach(function(s){spy.observe(s)});
+}
+
+/* ---------- copy buttons ---------- */
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest && ev.target.closest('.cp'); if(!b) return;
+  var txt = b.getAttribute('data-copy'), old = b.textContent;
+  var done = function(){ b.textContent='Copied'; setTimeout(function(){b.textContent=old},1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){});
+  }else{
+    var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t);
+    t.select(); try{document.execCommand('copy'); done();}catch(e){} document.body.removeChild(t);
+  }
+});
+
+/* ---------- counting stats ---------- */
+var nums = [].slice.call(document.querySelectorAll('.stat .n[data-count]'));
+function runCount(el){
+  var target = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix')||'';
+  if(reduce){ return; }
+  var t0 = null, dur = 900;
+  function step(ts){
+    if(!t0) t0 = ts;
+    var k = Math.min(1,(ts-t0)/dur), e = 1-Math.pow(1-k,3);
+    el.textContent = Math.round(target*e).toLocaleString('en-US') + suf;
+    if(k<1) requestAnimationFrame(step);
+  }
+  el.textContent = '0'+suf;
+  requestAnimationFrame(step);
+}
+if('IntersectionObserver' in window && nums.length && !reduce){
+  var cio = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ runCount(e.target); cio.unobserve(e.target); } });
+  },{threshold:.5});
+  nums.forEach(function(n){cio.observe(n)});
+}
+
+/* =========================================================
+   rotating 3-D joint-density surface  (canvas, no libraries)
+   ========================================================= */
+var cv = document.getElementById('surf');
+if(cv){
+  var ctx = cv.getContext('2d');
+  var NX = 34, NY = 28;                 // grid resolution
+  var W = 0, H = 0, DPR = 1;
+
+  /* density: a ridge over short, moderately hot spells, with a thin tail */
+  function dens(x,y){                   // x: intensity 0..1, y: duration 0..1
+    var T = 31 + x*10, d = 3 + y*12;
+    var ridge = Math.exp(-Math.pow(T-33.2,2)/(2*2.25*2.25)) * Math.exp(-(d-3)/2.7);
+    var tail  = 0.30*Math.exp(-Math.pow(T-37.8,2)/(2*1.5*1.5) - Math.pow(d-9,2)/(2*2.4*2.4));
+    return ridge + tail;
+  }
+  var ZMAX = 0; for(var a=0;a<=NX;a++) for(var b=0;b<=NY;b++){ var v=dens(a/NX,b/NY); if(v>ZMAX) ZMAX=v; }
+
+  function resize(){
+    var w = cv.parentNode.clientWidth - 20;
+    if(w < 240) w = 240;
+    var h = Math.round(w*0.62);
+    DPR = Math.min(window.devicePixelRatio||1, 2);
+    cv.style.height = h+'px';
+    cv.width = Math.round(w*DPR); cv.height = Math.round(h*DPR);
+    W = w; H = h;
+  }
+
+  /* palette ramp: deep navy -> teal -> amber at the crest */
+  function ramp(t, shade){
+    t = t<0?0:(t>1?1:t); shade = shade||1;
+    var c1=[38,66,122], c2=[28,114,147], c3=[224,138,60];
+    var a,b2,k;
+    if(t<0.60){ a=c1; b2=c2; k=t/0.60; } else { a=c2; b2=c3; k=(t-0.60)/0.40; }
+    var cl=function(v){ v=Math.round(v*shade); return v<0?0:(v>255?255:v); };
+    return 'rgb('+cl(a[0]+(b2[0]-a[0])*k)+','+cl(a[1]+(b2[1]-a[1])*k)+','+cl(a[2]+(b2[2]-a[2])*k)+')';
+  }
+
+  function draw(yaw){
+    var cx = W/2, cy = H*0.70;
+    var S  = Math.min(W/128, H/68);          // fit the plot to the box
+    var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+    var elev = 0.50, sinE = Math.sin(elev), cosE = Math.cos(elev);
+
+    /* classic surface-plot projection: y is foreshortened, z stands up */
+    function proj(u,v,z){
+      var X=(u-0.5)*52, Y=(v-0.5)*52, Z=z*40;
+      var xr = X*cosY - Y*sinY, yr = X*sinY + Y*cosY;
+      return [cx + xr*S, cy + yr*sinE*S - Z*cosE*S, yr];
+    }
+
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+
+    var quads=[];
+    for(var i=0;i<NX;i++){
+      for(var j=0;j<NY;j++){
+        var u0=i/NX,u1=(i+1)/NX,v0=j/NY,v1=(j+1)/NY;
+        var z00=dens(u0,v0)/ZMAX, z10=dens(u1,v0)/ZMAX,
+            z11=dens(u1,v1)/ZMAX, z01=dens(u0,v1)/ZMAX;
+        var p00=proj(u0,v0,z00), p10=proj(u1,v0,z10),
+            p11=proj(u1,v1,z11), p01=proj(u0,v1,z01);
+        quads.push({d:(p00[2]+p10[2]+p11[2]+p01[2])/4,
+                    p:[p00,p10,p11,p01], z:(z00+z10+z11+z01)/4,
+                    sl:(z10-z00)+(z11-z01)});      /* crude slope for shading */
+      }
+    }
+    quads.sort(function(a,b){return a.d-b.d;});    /* far first */
+
+    for(var q=0;q<quads.length;q++){
+      var Q=quads[q], P=Q.p;
+      ctx.beginPath();
+      ctx.moveTo(P[0][0],P[0][1]); ctx.lineTo(P[1][0],P[1][1]);
+      ctx.lineTo(P[2][0],P[2][1]); ctx.lineTo(P[3][0],P[3][1]);
+      ctx.closePath();
+      var shade = 1 + Math.max(-0.30, Math.min(0.30, Q.sl*5));
+      ctx.fillStyle = ramp(Math.pow(Q.z,0.55), shade);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(226,240,248,.16)'; ctx.lineWidth = 0.5;
+      ctx.stroke();
+    }
+
+    /* axis labels sitting on the base plane */
+    ctx.font = '600 10.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,.58)';
+    ctx.textAlign='center';
+    var ax = proj(0.5,1.14,0), ay = proj(1.16,0.5,0);
+    ctx.fillText('INTENSITY', ax[0], ax[1]);
+    ctx.fillText('DURATION', ay[0], ay[1]);
+  }
+
+  var t0=null, raf=null, running=false;
+  function loop(ts){
+    if(t0===null) t0=ts;
+    var t=(ts-t0)/1000;
+    draw(-0.72 + 0.46*Math.sin(t*0.17));      /* slow, gentle sweep */
+    raf=requestAnimationFrame(loop);
+  }
+  function start(){ if(running) return; running=true; t0=null; raf=requestAnimationFrame(loop); }
+  function stop(){ running=false; if(raf) cancelAnimationFrame(raf); raf=null; }
+
+  resize(); draw(-0.72);
+  window.addEventListener('resize', function(){ resize(); if(!running) draw(-0.72); }, {passive:true});
+
+  if(reduce){ /* static, no motion */ }
+  else if('IntersectionObserver' in window){
+    var sio=new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.isIntersecting ? start() : stop(); });
+    },{threshold:.08});
+    sio.observe(cv);
+  } else { start(); }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) stop();
+  });
+}
+})();
+</script>
+</body>
+</html>
