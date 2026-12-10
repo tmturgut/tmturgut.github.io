@@ -372,8 +372,8 @@ p{margin:0 0 15px}
   <section class="band" id="profile">
     <div class="inner rv">
       <p class="label">Profile</p>
-      <p class="statement">I build the hydrology and hydraulics behind flood management plans and basin master plans. In research, I work on how to attach a probability to an event that has <em>more than one dimension</em>.</p>
-      <p class="body-2">Civil engineer and M.Sc. candidate in Water Resources Management at Middle East Technical University. At Akar-Su Engineering and Consultancy I have worked on twelve projects for Türkiye's national water directorates and for municipal clients — flood management planning, basin master planning, water allocation modelling, baseflow analysis, and the hydraulics of river crossings and dams — carrying most of them from the first hydrological study through to the final report.</p>
+      <p class="statement">I build the hydrology and hydraulics behind flood risk management plans and basin master plans. In research, I work on how to attach a probability to an event that has <em>more than one dimension</em>.</p>
+      <p class="body-2">Civil engineer and M.Sc. candidate in Water Resources Management at Middle East Technical University. At Akar-Su Engineering and Consultancy I have worked on twelve projects for Türkiye's national water directorates, for municipal clients and for a regional government in Iraq. I carry flood risk management planning, basin master planning and the hydraulics of river crossings and dams from the first hydrological study through to the final report, and provide modelling and automation support on water allocation and baseflow studies.</p>
       <p class="pill-label">In practice</p>
       <ul class="pills">
         <li>Flood risk assessment</li>
@@ -853,13 +853,19 @@ if(cv){
       ctx.stroke();
     }
 
-    /* axis labels sitting on the base plane */
+    /* vertical axis at the far corner, where the surface has fallen to zero */
+    var zb = proj(1,1,0), zt = proj(1,1,1.10);
+    ctx.strokeStyle = 'rgba(226,240,248,.26)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(zb[0],zb[1]); ctx.lineTo(zt[0],zt[1]); ctx.stroke();
+
+    /* axis labels: two on the base plane, one at the top of the vertical axis */
     ctx.font = '600 10.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
     ctx.fillStyle = 'rgba(255,255,255,.58)';
     ctx.textAlign='center';
     var ax = proj(0.5,1.14,0), ay = proj(1.16,0.5,0);
     ctx.fillText('INTENSITY', ax[0], ax[1]);
     ctx.fillText('DURATION', ay[0], ay[1]);
+    ctx.fillText('JOINT DENSITY', zt[0], zt[1] - 9);
   }
 
   var t0=null, raf=null, running=false;
